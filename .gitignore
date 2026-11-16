@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# for ASGN 1, to ignore large dataset files properly
+data/
+*.zip
+*.pt
+*.h5
+*.pkl
