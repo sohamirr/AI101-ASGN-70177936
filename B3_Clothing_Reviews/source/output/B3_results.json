@@ -1,0 +1,169 @@
+{
+  "best_model": {
+    "name": "LogReg",
+    "class_weight": "balanced",
+    "best_hp": 1.0,
+    "test_metrics": {
+      "Accuracy": 0.6273182219605534,
+      "Macro-F1": 0.48176473997499014,
+      "Weighted-F1": 0.6387650769882373,
+      "Ordinal MAE": 0.46217250515160435
+    },
+    "per_class_recall": {
+      "1": 0.4878048780487805,
+      "2": 0.34051724137931033,
+      "3": 0.42452830188679247,
+      "4": 0.4816824966078697,
+      "5": 0.7745879851143009
+    },
+    "confusion_matrix_5x5": [
+      [
+        60,
+        37,
+        25,
+        0,
+        1
+      ],
+      [
+        41,
+        79,
+        92,
+        17,
+        3
+      ],
+      [
+        40,
+        99,
+        180,
+        85,
+        20
+      ],
+      [
+        11,
+        40,
+        120,
+        355,
+        211
+      ],
+      [
+        15,
+        23,
+        40,
+        346,
+        1457
+      ]
+    ]
+  },
+  "validation_table": [
+    {
+      "Model": "LogReg",
+      "class_weight": "balanced",
+      "best hp": 1.0,
+      "Val macro-F1": 0.48555019233928426
+    },
+    {
+      "Model": "LinearSVC",
+      "class_weight": "balanced",
+      "best hp": 0.1,
+      "Val macro-F1": 0.47951766570342363
+    },
+    {
+      "Model": "LightGBM",
+      "class_weight": "balanced",
+      "best hp": 15.0,
+      "Val macro-F1": 0.4660460480663361
+    },
+    {
+      "Model": "RandomForest",
+      "class_weight": "balanced",
+      "best hp": 3.0,
+      "Val macro-F1": 0.44747183509437105
+    },
+    {
+      "Model": "LogReg",
+      "class_weight": "None",
+      "best hp": 3.0,
+      "Val macro-F1": 0.443561080702967
+    },
+    {
+      "Model": "LinearSVC",
+      "class_weight": "None",
+      "best hp": 1.0,
+      "Val macro-F1": 0.43403449317886295
+    },
+    {
+      "Model": "LightGBM",
+      "class_weight": "None",
+      "best hp": 15.0,
+      "Val macro-F1": 0.425139953872382
+    },
+    {
+      "Model": "RandomForest",
+      "class_weight": "None",
+      "best hp": 1.0,
+      "Val macro-F1": 0.2469527134674591
+    }
+  ],
+  "ablation_table": [
+    {
+      "Features": "Structured only",
+      "Accuracy": 0.2796585222254931,
+      "Macro-F1": 0.19964975954104314,
+      "Weighted-F1": 0.32124049139286553,
+      "Ordinal MAE": 1.4671769208124816
+    },
+    {
+      "Features": "Text only",
+      "Accuracy": 0.6290844863114513,
+      "Macro-F1": 0.4871456805749775,
+      "Weighted-F1": 0.640330277556128,
+      "Ordinal MAE": 0.45569620253164556
+    },
+    {
+      "Features": "Combined",
+      "Accuracy": 0.6273182219605534,
+      "Macro-F1": 0.48176473997499014,
+      "Weighted-F1": 0.6387650769882373,
+      "Ordinal MAE": 0.46217250515160435
+    }
+  ],
+  "three_class_comparison": [
+    {
+      "Variant": "Native 3-Class",
+      "Accuracy": 0.8130703561966441,
+      "Macro-F1": 0.6497469676090958,
+      "Weighted-F1": 0.82757833531382,
+      "Ordinal MAE": 0.21430674124227259
+    },
+    {
+      "Variant": "Mapped from 5-Class",
+      "Accuracy": 0.8142478657639093,
+      "Macro-F1": 0.6259280334437919,
+      "Weighted-F1": 0.8218529880582034,
+      "Ordinal MAE": 0.2181336473358846
+    }
+  ],
+  "misclassified_examples": [
+    {
+      "row": 22481,
+      "true": 5,
+      "pred": 1,
+      "err": 4,
+      "text": "Truly unique sweater - Loved this sweater when i saw it online. when it arrived it had a very strong chemical smell to it and was very stiff textured. despite the dry clean only tag i decided to soak it overnight in woolite to soften it and get rid of the smel"
+    },
+    {
+      "row": 15449,
+      "true": 5,
+      "pred": 1,
+      "err": 4,
+      "text": "Not as small as other reviewers have said - I was so afraid to get a too-small blazer (based on other reviews) that i ordered this two sizes up. i am usually a 0 or 2 in a blazer and ordered a 4. it was huge. i then ordered a 2 and it is just right. it's comfo"
+    },
+    {
+      "row": 6239,
+      "true": 5,
+      "pred": 1,
+      "err": 4,
+      "text": "So cute - These photos do not do the vest any justice. i randomly saw this in the sale section at my local retailer. tried it on and it was super cute, but i did the whole \"walk away, maybe you'll forget about it\" thing. that did not happen. i ran back to reta"
+    }
+  ]
+}
