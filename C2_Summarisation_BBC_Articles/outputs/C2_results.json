@@ -1,0 +1,249 @@
+{
+  "seed": 42,
+  "hardware": "Tesla T4",
+  "dataset": "EdinburghNLP/xsum",
+  "splits": {
+    "train": 19996,
+    "val": 1000,
+    "test": 1000
+  },
+  "corpus_stats": {
+    "article_word_length": {
+      "mean": 379.0084016803361,
+      "median": 299.0,
+      "p95": 941.0
+    },
+    "summary_word_length": {
+      "mean": 21.47369473894779,
+      "median": 21.0,
+      "p95": 30.0
+    },
+    "compression_ratio_mean": 0.10079307362486427,
+    "novel_summary_bigrams_pct": 83.50462682052347
+  },
+  "metrics_table": [
+    {
+      "System": "Lead-1 (Baseline)",
+      "ROUGE-1": 0.1701,
+      "ROUGE-2": 0.0173,
+      "ROUGE-L": 0.1257,
+      "Avg Len (words)": 21.428
+    },
+    {
+      "System": "Model 1 (GRU + Attn, greedy)",
+      "ROUGE-1": 0.2071,
+      "ROUGE-2": 0.0437,
+      "ROUGE-L": 0.1698,
+      "Avg Len (words)": 23.966
+    },
+    {
+      "System": "Model 2 (google/flan-t5-small, greedy)",
+      "ROUGE-1": 0.3123,
+      "ROUGE-2": 0.0946,
+      "ROUGE-L": 0.2418,
+      "Avg Len (words)": 18.986
+    },
+    {
+      "System": "Model 2 (google/flan-t5-small, beam=4 + no-repeat-3)",
+      "ROUGE-1": 0.3217,
+      "ROUGE-2": 0.1044,
+      "ROUGE-L": 0.2496,
+      "Avg Len (words)": 18.028
+    }
+  ],
+  "model1_history": [],
+  "model2_history": [
+    [
+      2.606487702407654,
+      2.2772657413482666
+    ],
+    [
+      2.448967458105345,
+      2.2551771030426027
+    ]
+  ],
+  "qualitative_examples_5": [
+    {
+      "index": 0,
+      "id": "39342442",
+      "article_excerpt": "AJ MacGinty landed four penalties and cross-code star Denny Solomona traded scores with Kai Horstmann to leave the visitors 19-5 ahead after 34 minutes. But Luke Cowan-Dickie's try just before the break kept the Chiefs in touch. Olly Woodburn and Don Armand crossed after half-time to earn a bonus point and keep Exeter second in the table. Rob Baxter's side are now level on points...",
+      "reference_summary": "Exeter came from 14 points down to beat Sale Sharks at Sandy Park and boost their hopes of securing a home semi-final in the Premiership play-offs.",
+      "model1_gru_attn": "saracens moved to win the premiership play off places with victory over the premiership play off places .",
+      "model2_flan_t5": "Exeter Chiefs secured a bonus-point victory over Sale Sharks in a 2-0 win over Championship rivals Sale."
+    },
+    {
+      "index": 7,
+      "id": "32402921",
+      "article_excerpt": "Christopher Adjei, 29, of Riversdale Road, Ramsgate, pleaded guilty to assault with intent to commit a sexual offence and battery. Kent Police said he grabbed the woman, tried to cover her mouth with his hand, and forced her to the ground in the early hours in Church Lane. Adjei fled the scene when the woman asked what he wanted. Officers traced Adjei after his DNA...",
+      "reference_summary": "A man has been jailed for four years for attacking a woman in her 20s in the street in Canterbury.",
+      "model1_gru_attn": "a man who was stabbed to death in a frenzied attack in a frenzied attack in a frenzied attack in a frenzied attack in a frenzied attack in a frenzied attack in a frenzied attack in a frenzied attack in",
+      "model2_flan_t5": "A man has been jailed for two years for raping a woman in Kent."
+    },
+    {
+      "index": 19,
+      "id": "34222148",
+      "article_excerpt": "David Haines was killed by so-called Islamic State fighters almost exactly one year ago, on 13 September 2014. His brother Mike has been travelling the country spreading a message of religious tolerance and understanding. He urged UK communities to \"extend the hand of friendship\" to those in need. David Haines, who grew up in Perth, was abducted while working as an aid worker in Syria,...",
+      "reference_summary": "The brother of an aid worker murdered by extremist militants in Syria says he will not hate his killers, calling for compassion for those affected by conflict in the Middle East.",
+      "model1_gru_attn": "a man who was stabbed to death in a house in the uk has been jailed for life .",
+      "model2_flan_t5": "The father of a man who was abducted by Islamic State fighters in Syria has said he has no hatred for young people radicalised by extremism."
+    },
+    {
+      "index": 42,
+      "id": "39864479",
+      "article_excerpt": "The images are all the more striking when you consider that Mr Jenkinson, 42, from Y Ffor, near Pwllheli in Gwynedd, is blind. He suffers from panhypopituitarism, a condition which has left him with just 5-10% vision in his left eye and 50% in his right eye. He has no perception of 3D and is also colour-blind. Nevertheless, he is a keen photographer who works...",
+      "reference_summary": "From Afon Dwyfor to the animals in the Welsh Mountain Zoo, Paul Jenkinson's pictures show his native north Wales in all its glory.",
+      "model1_gru_attn": "a man who was stabbed to death in a row over his life , has been told .",
+      "model2_flan_t5": "A photographer has been diagnosed with a \"suicidal\" condition that has left him with \"severe\" vision, according to doctors."
+    },
+    {
+      "index": 88,
+      "id": "11508683",
+      "article_excerpt": "Sergeant Peter Rayner, 34, from Bradford, West Yorkshire, of 2nd Battalion The Duke of Lancaster's Regiment, was killed on Friday. The soldier was carrying out a patrol in the Nahr-e Saraj area of Helmand Province. The number of British military personnel killed in operations in Afghanistan since 2001 is now 340. Sgt Rayner's wife Wendy led tributes to the \"fantastic\" and \"loving\" husband and father...",
+      "reference_summary": "A British soldier killed in an explosion in southern Afghanistan has been named by the Ministry of Defence.",
+      "model1_gru_attn": "a man who was shot dead in a frenzied of the world war one of the most famous modernist of the somme of the somme of the somme of the somme of the somme , the bbc has been named",
+      "model2_flan_t5": "A British soldier who was killed in Afghanistan in Afghanistan has been named as a Javelin Commander."
+    }
+  ],
+  "hallucination_audit_20": [
+    {
+      "audit_num": 1,
+      "test_index": 25,
+      "model2_summary": "The head of a Muslim school in Birmingham has said it is not at fault for wearing a headscarf.",
+      "reference_summary": "A school has been accused of breaching anti-discrimination laws after claims a four-year-old Muslim pupil was told she could not wear a headscarf.",
+      "article_text": "St Clare's Catholic Primary School in Birmingham has met with equality leaders at the city council to discuss a complaint from the pupil's family. The council is supporting the school to ensure its policies are appropriate. But Muslim Women's Network UK said the school was not at fault as young girls are not required to wear headscarves. Read more news for Birmingham and the Black Country The Handsworth school states on its website that \"hats or scarves are not allowed to be worn in school\" alongside examples including a woman in a headscarf. Labour councillor Waseem Zaffar, cabinet member for transparency, openness and equality, met the school's head teacher last week. In a comment posted on Facebook at the weekend, claiming the school had contravened the Equality Act, the councillor wrote: \"I'm insisting this matter is addressed asap with a change of policy. \"Senior education officers from Birmingham City Council will also discuss this matter with the concerned school early next week whilst the head and governors discuss their next action.\" In a council statement, Brigid Jones, cabinet member for children, families and schools, said: \"Each school's governing body is responsible for the creation and implementation of its own uniform policy. \"However, the local authority is supporting the school to ensure its policy is appropriate, in line with legal requirements, and we are engaging with all schools to remind them of their responsibilities when it comes to setting school uniform policies.\" Shaista Gohir, from Muslim Women's Network UK - which works to improve equality for Muslim women and girls, said: \"The school is allowed to set its uniform policy and schools do have to be mindful and inclusive and cohesive and make sure that they don't breach their duties under the Equality Act. \"But they haven't done anything wrong because there is no Islamic requirement for a four-year-old to be wearing a headscarf.\" The school has not commented."
+    },
+    {
+      "audit_num": 2,
+      "test_index": 30,
+      "model2_summary": "Firefighters have been called to the scene of a fire extinguishing on a motorway in the west of Scotland.",
+      "reference_summary": "The main motorway link between Scotland and England has fully reopened following a tanker fire.",
+      "article_text": "Police and fire crews were called to the scene, close to Lesmahagow, at about 10:30 on Friday after a tanker carrying highly-flammable ethanol caught fire. No-one was injured as a result of the blaze. The motorway was closed in both directions for several hours, with queues of up to nine miles reported. About 100 firefighters were involved in efforts to extinguish the blaze. Deputy Assistant Chief Officer Paul Connelly, from the Scottish Fire and Rescue Service, said: \"The nature of the fuel involved in the fire meant it was both intense and very difficult to extinguish. \"Large volumes of water were deployed from multiple jets and our crews also conducted several foam strikes to smother the flames. \"Considerable resources were mobilised from across the west of Scotland to conduct a safe and effective firefighting operation, which has ultimately seen the fire extinguished. He added: \"Our crews will remain at the scene over the coming hours while the remaining ethanol is removed from the vehicle.\""
+    },
+    {
+      "audit_num": 3,
+      "test_index": 32,
+      "model2_summary": "The cost of recycling in Pembrokeshire has fallen by more than 5% in the past year, according to a new report.",
+      "reference_summary": "A collapse in the global price paid for recycled waste has cost Welsh councils more than \u00a31m in lost income.",
+      "article_text": "Six authorities have told BBC Wales a meltdown in waste markets has hit their budgets. Pembrokeshire council has seen the price it gets for steel drop by 88% over the year - while Flintshire has seen the price for plastics halved. Experts say a slump in oil prices, cheap steel imports, and China's economic slowdown are to blame. \"We try to play the markets as best we can,\" Harvey Mitchell, the waste services manager for Flintshire, said. \"It makes it difficult when we do have a drop in issues we can't control, such as the global price of oil, or when larger countries flood the European market with steel.\" Flintshire has been celebrating a record year for recycling household waste - up to 58% of everything thrown away now ends up at its waste recover facility in Buckley. \"But while we've seen an increase in the amount of material we've collected, we've actually seen a drop in the income because of the market prices,\" Mr Mitchell said. Recycled waste netted the council \u00a3537,000 in revenue in 2015/16, but this represented a drop of 45% in the expected income - more than \u00a3400,000 in lost cash. The pattern has been repeated in Pembrokeshire, where \u00a3360,000 has been wiped off the council's expected income, while four other councils saw a combined drop of \u00a3335,000. \"This is an issue which is impacting upon Wales as a whole, not just Pembrokeshire,\" a council official there said. \"Fortunately quotes for the coming months are starting to look more positive with prices starting to increase.\" The impact on most of the other Welsh councils which responded to BBC Wales has been minimal, as they said are tied into long term contracts dealing with their recycling services. But one academic expert said authorities and the public in Wales will need to refocus as they face ever increasing targets on recycling. By 2025 Welsh authorities are being asked to recycle 70% of waste - by 2050, it should be 100%. \"Waste prevention is what this is all about,\" Rebecca Colley-Jones, from Bangor University's Sustainability Lab, said. \"It's about buying smartly, being able to think about what you do with it so it can be reused, because reuse is a form of waste prevention. \"Together we can provide solutions for the future.\""
+    },
+    {
+      "audit_num": 4,
+      "test_index": 89,
+      "model2_summary": "The GB women's squad for the Rio Games has been named in the squad for next month's Rio Games.",
+      "reference_summary": "Eight of the women's team who won a bronze medal at London 2012 have been named in the Great Britain hockey squad for this summer's Olympics in Rio.",
+      "article_text": "Kate Richardson-Walsh and Helen Richardson-Walsh will compete at their fourth Olympics, while Crista Cullen and Alex Danson will be at their third. Striker Lily Owsley, 21, who won hockey's rising star award last year, will make her Games debut. Barry Middleton has been named in the GB men's squad for the fourth time. The 16-strong squad also includes Nick Catlin, Dan Fox, Iain Lewers and Harry Martin, all of whom were part of the squad that finished fourth in London. GB women, who won the EuroHockey Championships in London in August 2015, came fifth in the six-team Champions Trophy in London this month, while the men finished fourth. The Rio Games run from 5 to 21 August. Giselle Ansley, Sophie Bray, Crista Cullen, Alex Danson, Maddie Hinch, Hannah Macleod, Shona McCallin, Lily Owsley, Sam Quek, Helen Richardson-Walsh, Kate Richardson-Walsh, Susannah Townsend, Georgie Twigg, Laura Unsworth, Hollie Webb, Nicola White. Reserves: Joanna Leigh, Eleanor Watton, Kirsty Mackay. David Ames, Alastair Brogdon, Nicholas Catlin, David Condon, Adam Dixon, Daniel Fox, Mark Gleghorne, Michael Hoare, Ashley Jackson, Iain Lewers, Harry Martin, Barry Middleton, George Pinner, Ian Sloan, Samuel Ward, Henry Weir. Reserves: James Bailey, Simon Mantell, Dan Shingles."
+    },
+    {
+      "audit_num": 5,
+      "test_index": 95,
+      "model2_summary": "A man has been charged with murder after a coal mine collapsed in Turkey.",
+      "reference_summary": "Turkey has begun the trial of 45 managers and employees charged over a mine disaster which killed 301 people.",
+      "article_text": "Eight of the accused, all senior managers, are charged with murder over the Soma coalmine tragedy in western Turkey last year. The trial was adjourned until Wednesday because the court said the accused must testify in person, not via video link. An underground fire sent deadly carbon monoxide through the mine. An inquiry criticised the mine's safety measures. It was modern Turkey's worst industrial accident. The trial at Akhisar, about 50km (30 miles) from Soma, drew several hundred angry relatives to the special tribunal, but police prevented them from getting in. The BBC's Turkey correspondent Mark Lowen says the government is shielding state officials from any investigation, despite claims that they were aware of safety deficiencies at the mine but failed to act. The managers facing murder charges could be given up to 25 years in prison. Protests broke out after last year's disaster, fuelled by an apparently insensitive comment by President Recep Tayyip Erdogan, who was prime minister at the time. He said accidents were \"in the nature of the business\". The International Labour Organisation says Turkey has the third-highest rate of workplace accidents in the world."
+    },
+    {
+      "audit_num": 6,
+      "test_index": 104,
+      "model2_summary": "A pony has been put down by the RSPCA after it was sprayed with a purple antiseptic spray.",
+      "reference_summary": "A long-serving RSPCA inspector says an abandoned pony found on a remote country lane had suffered some of the worst neglect he has ever seen.",
+      "article_text": "The young piebald cob was found on Thursday at Braceby, near Grantham, with a hind leg infested with maggots. Inspector Ian Callingham said the pony had obviously been dumped and left to die, and had suffered terribly. The animal was put down. The RSPCA wants to hear from anyone who saw anything. Mr Callingham, who has been with the RSPCA for 25 years, said: \"The location was extremely remote; there are no homes, farms or equestrian centres nearby, so it is clear this pony was deliberately left with no intention of return. \"Her left hind leg was severely swollen to twice the size, and three large, deep holes that were bleeding and covered in maggots were clearly visible. \"It was terrible to see this young pony clearly in a huge amount of pain.\" He added: \"The wounds had been sprayed with a purple antiseptic spray, which suggests the owner was aware of the injury, but clearly failed to seek appropriate veterinary advice. \"She had a good body condition and trimmed hooves, so it is likely the owner was overwhelmed by the injury and reluctant to seek further treatment, for whatever reason.\" On advice of the vet, the pony was put down to end her severe pain and suffering. The charity said a low market price has led to irresponsible owners abandoning horses."
+    },
+    {
+      "audit_num": 7,
+      "test_index": 114,
+      "model2_summary": "Police Scotland are \"still in the camp of trying to catch criminals\", a senior officer has said.",
+      "reference_summary": "Organised criminals are using apps and encrypted messaging to evade them, senior police officers believe.",
+      "article_text": "The issue has been described as the biggest challenge facing police focussed on breaking up organised crime groups. Police Scotland said they made more than 2,100 arrests in relation to organised crime last year. They estimate 220 gangs are currently dealing in drugs, firearms, high-value theft, fraud and human trafficking. Some 122 people arrested in the last 12 months were described by officers as being principal players involved in serious and organised criminal activity. Police Scotland said it had enjoyed \"significant successes\" in detecting and disrupting criminal networks. Senior officers believe most gangs are still profiting from \"traditional\" crimes but are using online resources to do deals and avoid detection. Det Ch Supt Gerry McLean, head of the organised crime and counter-terrorism unit, said organised crime is still down to \"profit, power and people\". But with fierce debate around the use of the Regulations of Investigatory Powers Act (Ripa) to access communications, officers know there is a balance to be struck when tracking people. Det Ch Supt McLean said: \"[Gangs] are taking the additional step or layer of security around their communications because of the success we have had over the last decade or so in communication strategies that show where calls were made and placed. \"They want to take themselves away from conventional itemised telecommunications billing and use apps based on their phone. \"We've got to be alive to the possibility that they will use any kind of means to communicate, what we are seeing more use of is the use of encrypted devices - telephones with software within them that have been about for a number of years.\" The officer added: \"I think discussions around Ripa and in terms of how law enforcement can secure communications data in the future is something they are alive to and will change their methodology. \"Particularly the type of crime groups we are targeting - that top 20% - the ones that have got perhaps the most to lose are always looking at new methods of communications. \"We're firmly in the camp of trying to catch criminals but we need to give that reassurance to the community and there is a balance to be struck.\" A number of high profile cases have concluded this year where the leaders of organised crime groups have been jailed. Stephen Nisbet, who ran a drug business despite being in jail for murder, was sentenced to 12 years as part of an operation that led to 66 people being arrested, including his brother James Nisbet junior. Stephen was jailed for 12 years, while James was sentenced to 10 years in prison. Scotland's first \"cuckoo smurfing\" case - a complicated international money laundering scheme - was also concluded with Muhammad Hameed, Saleem Shikari and Shahid Aslam jailed for a total of nine years. Justice Secretary Michael Matheson said: \"There's no place for serious organised crime in Scotland and I'm proud of the efforts of our law enforcement agencies in taking on and taking down these criminals who are exploiting law-abiding communities and businesses. \"Today's latest figures show another successful year of operations in dismantling these criminal operations. As we move into 2016, there will be no let-up in our efforts.\""
+    },
+    {
+      "audit_num": 8,
+      "test_index": 142,
+      "model2_summary": "Rangers manager David Warburton insists his team are moving in the right direction with a free-kick.",
+      "reference_summary": "Rangers boss Mark Warburton was furious with the award of a free-kick from which Aberdeen scored their winning goal in a 2-1 victory at Pittodrie.",
+      "article_text": "After James Tavernier was penalised for a last-minute challenge on Jonny Hayes, James Maddison curled home a fantastic set-piece from 25 yards. \"The referee handled a difficult game very well,\" said Warburton. \"He did a really good job up to that point, but to give that one there is frustrating beyond belief.\" Warburton is convinced Tavernier made an \"excellent tackle\" and confronted referee John Beaton on the pitch at full-time. \"I will be careful what I say about the free-kick,\" he added. \"Everyone saw the ball move. The fourth official on the sidelines saw the ball move and made a comment. And yet a free-kick is given. \"You have got to be, I think, 100% sure in these type of games, in those areas of the park. \"Late in the game, when your players are fatigued, I thought Tav made an excellent tackle there. I don't think their player moaned about it and it is a huge decision to give.\" Rangers dominated the first half as the teams met for the first time since January 2012. However, the visitors were caught cold in the opening minute of the second period when Hayes broke clear to score. A surging run from Rangers captain Lee Wallace was halted by Hayes, leading to a penalty converted by Andy Halliday. Maddison's stunning strike left Rangers in the bottom half of the table, with just two wins from their seven league outings, but Warburton insists his team are moving in the right direction. He said: \"We dominated the ball first half completely but we went in at half-time frustrated it finished 0-0. \"We gave away a schoolboy goal and for three or four minutes we looked a bit rocky. We lost our composure then got the ball down, then played. We got our rewards via the penalty and I thought there was only one team in it. \"I am never happy to drop a point, never mind three. But we moved to the next level as a team and we are getting better. \"The boys are settling in and we were delighted with long periods of that game where we completely dominated.\""
+    },
+    {
+      "audit_num": 9,
+      "test_index": 228,
+      "model2_summary": "The new Afghan government has said it is \"critical\" to \"show international determination to go on financing and supporting the development of Afghanistan\".",
+      "reference_summary": "Recent attacks by the Taliban in Afghanistan are not a sign it is making advances as the last foreign troops prepare to withdraw, the former head of the British army has said.",
+      "article_text": "Speaking on BBC Radio 4's World At One programme, General Lord Dannatt said it was wrong to \"talk up\" the incidents. Five Afghan soldiers died in an assault on the former UK base Camp Bastion and capital city Kabul has been attacked. Lord Dannatt said the Afghan government must retain the support of the West. The last UK combat troops left Afghanistan in October, with Camp Bastion in Helmand Province being handed over to local armed forces. But there has been a surge in insurgent attacks over the past month, targeting Afghan forces, foreigners and civilians. It has raised concerns about whether Afghan security forces will be able to protect the country when the bulk of the other foreign troops depart this month. Three South Africans were killed in a Taliban attack on a compound used by a US-based charity on Saturday in Kabul, the third such incident on foreigners in 10 days. Ahead of a conference this week on Afghanistan's future in London, Lord Dannatt said: \"It is important the new government shows it has competence and confidence to govern... it is absolutely critical to show international determination to go on financing and supporting the developing Afghanistan.\" He said: \"The security situation is an important element in this but don't let's fall into the trap of playing the Taliban's game and talking up the number of attacks... \"Of course there are going to be attacks... a low level, even a medium level degree of insecurity and a continuing insurgency is quite likely, but let's keep the wider picture in mind.\" The Ministry of Defence said Afghan security forces are providing effective security and the recent incidents do not represent the situation across the country. Lord Dannatt's predecessor, General Sir Mike Jackson, has reiterated his view that the UK withdrew from Afghanistan too soon. Interviewed on the BBC Radio 4's Today programme, he said: \"The war, conflict, call it what you will, wasn't over. I'm left feeling there was no victory despite what the politicians say.\" But he said that while the recent attacks were \"somewhat depressing... I don't see certainly at the moment, and I hope never, that the Taliban will be in a position where they can overthrow the elected government of Afghanistan\". He said \"great effort\" has been put into training and mentoring the Afghan security forces. Sir Mike, who led the Army between 2003 and 2006 at the height of the UK's involvement in Afghanistan, added: \"Afghanistan is not a military problem per se, the root of it is political. It seems to me there can only be, in the longer term, a political outcome.\""
+    },
+    {
+      "audit_num": 10,
+      "test_index": 250,
+      "model2_summary": "A veteran of the Afghan Army has been awarded the US Army's highest military award.",
+      "reference_summary": "US President Barack Obama has presented the Medal of Honor to a former soldier for his heroism during a huge firefight in Afghanistan.",
+      "article_text": "Former Staff Sgt Clinton Romesha, 31, led a battle against hundreds of Taliban fighters four years ago. About 50 US soldiers were at Combat Outpost Keating near Pakistan when it was almost overrun by insurgents. He is the fourth living veteran of Afghanistan or Iraq to receive America's highest military award. The father-of-three lives with his family in Minot, North Dakota, and works in oil-field safety. According to the Army's official narrative, at about 06:00 on 3 October 2009, some 400 Taliban fighters targeted Combat Outpost Keating in Kamdesh District, Nuristan Province, while many key US officers were off base. The outpost was surrounded on four sides by insurgents who had occupied the high ground and began to attack with rocket-propelled grenades (RPGs), mortars, heavy machine-gun fire and small-arms fire. Sgt Romesha is said to have frequently exposed himself to withering enemy fire as he led the fightback. He killed a team of machine-gun fighters, and was peppered with shrapnel when an RPG landed close to his position. Ignoring his wounds, Sgt Romesha then killed more enemy fighters, including a nest of machine-gunners and a sniper. He then killed three Taliban fighters as they were breaching the outpost's perimeter. Sgt Romesha also led a team to secure an ammunition supply point and then turned his attention to defending a vulnerable entry point. From there, he was able to pinpoint the origin of enemy fire at a nearby village, Urmul, and at an Afghan National Police checkpoint that had been seized by the insurgents. According to the official narrative, he helped to direct air support and 120mm mortars to target the enemy positions. Finally, Sgt Romesha helped wounded troops to withdraw to a safe location and recovered the bodies of two soldiers who died in the attack. Eight US soldiers were killed and another 22 were wounded, including Sgt Romesha. The official citation says that Sgt Romesha personally killed 10 Taliban fighters and was instrumental in the deaths of another 35. Last month, after learning he would get the award, he told a news conference: \"You're not going to back down in the face of adversity like that. We were just going to win, plain and simple.\""
+    },
+    {
+      "audit_num": 11,
+      "test_index": 281,
+      "model2_summary": "The House of Lords has resigned from the House of Commons after a two-clause bill was approved by the Conservatives.",
+      "reference_summary": "MPs have overwhelmingly agreed to let the government begin the UK's departure from the EU as they voted for the Brexit bill.",
+      "article_text": "The draft legislation was approved by 494 votes to 122, and now moves to the House of Lords. Shadow business secretary Clive Lewis was one of 52 Labour MPs to defy party orders to back the bill and he resigned from the front bench. PM Theresa May wants to trigger formal Brexit talks by the end of March. She will do this by invoking Article 50 of the Lisbon Treaty, but requires Parliament's permission before doing so. Mr Lewis, who earlier said he was undecided on whether to support the European Union (Notification of Withdrawal) Bill, announced his resignation as MPs began voting for the final time. He said he \"cannot, in all good conscience, vote for something I believe will ultimately harm the city I have the honour to represent, love and call home\". Leader Jeremy Corbyn said he understood the difficulties the vote presented some of his MPs but said they had been ordered to back the Article 50 because the party would not \"block Brexit\". Shadow home secretary Diane Abbott, who missed last week's initial vote on the bill, backed it this time. She told the BBC she had \"a lot of misgivings about the idea of a Tory Brexit\" and predicted the UK would \"come to regret it\", but added: \"I'm a loyal member of the shadow cabinet and I'm loyal to Jeremy Corbyn.\" The Labour rebellion was five MPs up on last week's vote, while former Chancellor Ken Clarke was again the only Conservative to vote against the two-clause bill. During the voting, SNP MPs were reprimanded by deputy speaker Lindsay Hoyle after they started singing Ode to Joy, the European Union anthem. Afterwards, Brexit Secretary David Davis hailed the \"historic vote\", adding: \"It is now time for everyone, whichever way they voted in the referendum, to unite to make a success of the important task at hand for our country.\" Peers will now consider the draft legislation, and a government source told BBC political editor Laura Kuenssberg: \"If the Lords don't want to face an overwhelming public call to be abolished they must get on and protect democracy and pass this bill.\" Earlier the bill survived several attempts to change its wording and add extra conditions. These included Labour MP Harriet Harman's bid to protect the residence rights of EU citizens in the UK, which was outvoted by 332 votes to 290, with three Conservative MPs rebelling. A Liberal Democrat bid for a referendum on the terms of the UK leaving the EU was defeated by 340 votes to 33. Afterwards, Mr Corbyn tweeted: \"Real fight starts now. Over next two years Labour will use every opportunity to ensure Brexit protects jobs, living standards and the economy.\" But Scottish First Minister Nicola Sturgeon accused him of giving the Conservatives a \"blank cheque\". She tweeted: \"You didn't win a single concession but still voted for the bill. Pathetic.\" The bill will be debated in the House of Lords after it returns from recess on 20 February. Liberal Democrat leader Tim Farron vowed the party's peers would seek to amend the bill in the Lords, including another attempt to ensure a referendum on the final Brexit deal."
+    },
+    {
+      "audit_num": 12,
+      "test_index": 432,
+      "model2_summary": "The BBC's annual festival is to be held in London, England, on Saturday.",
+      "reference_summary": "Former Conservative politician Ann Widdecombe will headline this year's Nairn Book and Arts Festival.",
+      "article_text": "She will talk about her life outside of politics, including television appearances on Strictly Come Dancing and Doctor Who. Former Corries musician Ronnie Browne, along with authors Christopher Brookmyre and Lesley Riddoch, will also be festival guests. The 12th annual event will be held from 1-6 September."
+    },
+    {
+      "audit_num": 13,
+      "test_index": 558,
+      "model2_summary": "St Mary's Magherafelt and St Paul's Bessbrook were beaten by St Ronan's in the opening semi-final at the Dub.",
+      "reference_summary": "St Colman's Newry progressed to the MacRory Cup final by beating St Ronan's Lurgan 0-14 to 0-8 in Thursday night's semi-final at the Athletic Grounds.",
+      "article_text": "The County Down school led 0-9 to 0-4 at half-time and extended their lead to six points by the conclusion. Rian O'Neill top-scored for the winners with 0-7, while Cian McConville contributed 0-2. Tiernan Kelly recorded three points for St Ronan's. St Mary's Magherafelt and St Paul's Bessbrook must replay their semi-final. The schools played out a 1-12 to 1-12 draw in the opening semi-final at the Dub on Wednesday and are set to meet next week at a venue still to be finalised."
+    },
+    {
+      "audit_num": 14,
+      "test_index": 604,
+      "model2_summary": "England Under-21 striker Sam Milner says he has reached a deal with Sam Allardyce to secure his place in the European Championships.",
+      "reference_summary": "England and Liverpool midfielder James Milner has retired from international football.",
+      "article_text": "The former Manchester City man, 30, won 61 caps for England after making his senior debut in 2009. He was a squad member at two World Cups and two European Championships but played just three minutes at Euro 2016. \"The decision we've reached is about common sense. I wish Sam [Allardyce], the players, staff and supporters success in the future,\" Milner said. Milner also holds the record for the most capped England Under-21 player, picking up 46 caps after making his first appearance in 2004. He scored his first, and only, international goal in England's 5-0 victory over Moldova at the 2014 Fifa World Cup qualifiers."
+    },
+    {
+      "audit_num": 15,
+      "test_index": 654,
+      "model2_summary": "Dundee United's goalless draw with Norwich City ended a relegation strugglers' hopes of reaching the top of the League Two table.",
+      "reference_summary": "Tony Andreu missed a second-half penalty as Dundee United dropped two points in the Championship title race with a draw at Stark's Park.",
+      "article_text": "Andreu was denied from the spot by a brilliant save from Raith keeper Kevin Cuthbert 15 minutes from time. United were reduced to ten men when former Rovers defender Lewis Toshney was sent off in 55 minutes after collecting a second yellow card. Rudi Skacel struck the bar for Raith but neither side could find the net. Dundee United manager Ray McKinnon is desperate to add more of a goal threat to his team and Dutch trialist striker Felitciano Zschusschen watched from the stands. The Tangerines struggled to make clear cut chances but with 15 minutes to go Scott Fraser went down in the box as he tried to go between Jean Yves M'Voto and Kyle Benedictus. Cuthbert produced an impressive save to deny Norwich City's on-loan striker Andreu to ensure the points were shared. Raith Rovers manager Gary Locke: \"It was a great save from Kevin but he shouldn't have had to make it. It was a poor decision. \"I'm not one that likes to go about these things as the referees have got a hard job and it's not something I want to talk about too much but it was a soft, soft decision. \"It was great that he saved it though as we wouldn't have deserved to get beat in that game.\" Dundee United manager Ray McKinnon: \"I'm so proud of the players today as I thought we were the better team for the entire 90 minutes and even when we were down to ten men we were excellent. \"We created a few chances but there will be twists and turns in this league all season and we have lots of positives to take forward. \"To get a point against a tough team like Raith with just ten men was absolutely outstanding and if you had said to us three months ago we would be up at the top of the league we would have taken that.\" Match ends, Raith Rovers 0, Dundee United 0. Second Half ends, Raith Rovers 0, Dundee United 0. Attempt missed. Ross Callachan (Raith Rovers) left footed shot from the centre of the box is just a bit too high. Substitution, Raith Rovers. Joel Coustrain replaces Bobby Barr. Corner, Raith Rovers. Conceded by Sean Dillon. Corner, Raith Rovers. Conceded by Scott Fraser. Ross Matthews (Raith Rovers) wins a free kick on the left wing. Foul by Sean Dillon (Dundee United). Attempt saved. Simon Murray (Dundee United) right footed shot from the centre of the box is saved in the bottom right corner. Tony Andreu (Dundee United) wins a free kick in the defensive half. Foul by Jordan Thompson (Raith Rovers). Attempt saved. Kyle Benedictus (Raith Rovers) header from the centre of the box is saved in the top centre of the goal. Corner, Raith Rovers. Conceded by Mark Durnan. Blair Spittal (Dundee United) wins a free kick on the right wing. Foul by Jordan Thompson (Raith Rovers). Substitution, Raith Rovers. Lewis Vaughan replaces Declan McManus. Hand ball by Declan McManus (Raith Rovers). Declan McManus (Raith Rovers) is shown the yellow card for a bad foul. Blair Spittal (Dundee United) wins a free kick in the defensive half. Foul by Declan McManus (Raith Rovers). Attempt missed. Chris Johnston (Raith Rovers) left footed shot from outside the box is close, but misses the top right corner. Foul by William Edjenguele (Dundee United). Mark Stewart (Raith Rovers) wins a free kick in the attacking half. Attempt saved. Declan McManus (Raith Rovers) header from the centre of the box is saved in the centre of the goal. Hand ball by Declan McManus (Raith Rovers). Corner, Dundee United. Conceded by Iain Davidson. Attempt missed. Mark Durnan (Dundee United) header from the centre of the box is too high. Corner, Dundee United. Conceded by Kevin Cuthbert. Kyle Benedictus (Raith Rovers) is shown the yellow card for a bad foul. Penalty saved! Tony Andreu (Dundee United) fails to capitalise on this great opportunity, right footed shot saved in the bottom left corner. Penalty Dundee United. Simon Murray draws a foul in the penalty area. Penalty conceded by Kyle Benedictus (Raith Rovers) after a foul in the penalty area. Attempt blocked. Scott Fraser (Dundee United) right footed shot from outside the box is blocked. Hand ball by Ross Callachan (Raith Rovers). Substitution, Raith Rovers. Mark Stewart replaces Rudi Skacel. Attempt missed. Tony Andreu (Dundee United) right footed shot from outside the box is close, but misses to the right. Attempt blocked. Rudi Skacel (Raith Rovers) left footed shot from outside the box is blocked. Attempt missed. Blair Spittal (Dundee United) left footed shot from outside the box is close, but misses to the right. Attempt missed. Declan McManus (Raith Rovers) header from the centre of the box is close, but misses to the right. Attempt blocked. Tony Andreu (Dundee United) right footed shot from outside the box is blocked."
+    },
+    {
+      "audit_num": 16,
+      "test_index": 692,
+      "model2_summary": "A man has been seriously injured in a blast at a Chinese airport in south-east China.",
+      "reference_summary": "A man in a wheelchair with an apparent grievance has detonated a small device at Beijing International Airport.",
+      "article_text": "The man, named by state media as Ji Zhongxing, 34, from central Shandong province, was injured and taken to hospital. No-one else was hurt in the blast, which filled part of the Terminal 3 arrivals hall with smoke. An online microblog attributed to the man says the explosion was to protest at his ill-treatment by Chinese police. The blog suggests his lower body was paralyzed after he was alleged to have been heavily beaten by security agents in southern China in 2005. Mr Ji, who is alleged to have been operating an unlicensed motorbike taxi service, was also apparently dissatisfied with the way his complaints against the authorities had been dealt with. State news agency Xinhua said he detonated the device - a package of gunpowder taken from fireworks - after being prevented from distributing leaflets. Photos posted on China's Weibo microblogging site showed a dark-haired man waving a white package in the air before the explosion. Later images from the airport showed the wheelchair on its side with officials treating him on the floor. Smoke drifted through the terminal after the blast, which occurred shortly before 18:30 (10:30 GMT) near one of the arrival gates. Xinhua showed several medical workers providing emergency treatment, with police officers also at the scene. Officials say order has been restored at the airport and there is no disruption to flights."
+    },
+    {
+      "audit_num": 17,
+      "test_index": 754,
+      "model2_summary": "A bride-to-be has been posing for a photo with her wedding bride on her wedding day.",
+      "reference_summary": "A football team stranded on a motorway after a bridge collapsed are hunting for a mystery bride who asked to have her photo taken with them.",
+      "article_text": "Suffolk side Needham Market FC were heading to Folkestone when they hit a jam on the M20 in Kent on Saturday. As reported on the Ryman Football League website, they were approached by a woman who was late for her wedding. Club secretary Mark Easlea said they wanted to know if she got to the church on time and to congratulate her. More news from Suffolk Despite posing for the photo with the bride-to-be - who appeared to be in decent spirits even though her journey to her wedding had been disrupted - it appeared none of the men had asked her what her name was, where she was from or where she was going, Mr Easlea said. \"Everyone had got out of the coach and was sitting at the side of the road in the blistering heat, when she wandered along and said 'Lads, can I have a photo with you on my wedding day?'. \"She was obviously as late as everyone else and we've no idea how long she kept the groom waiting at the altar, but we'd dearly love someone to contact the club and tell us who she is, as we think she brought us luck,\" he said. The Ryman Premier League side beat Folkestone Invicta 1-0 when they eventually kicked off an hour later than planned. The M20 remained partially closed until Sunday after the bridge collapsed on Saturday lunchtime after being hit by a lorry carrying a digger. Two large cranes cleared the debris from the road which is the main route to the Channel Tunnel. A motorcyclist suffered broken ribs when he threw himself from his bike to avoid hitting the fallen bridge but nobody else was injured."
+    },
+    {
+      "audit_num": 18,
+      "test_index": 758,
+      "model2_summary": "Glasgow's high rise towers are to be digitised in a digital catalogue of the city's history.",
+      "reference_summary": "Images of every tower block built in the UK are to be catalogued in a fully searchable digital archive.",
+      "article_text": "The Tower Blocks - Our Blocks project has been described as a \"Domesday Book\" of the UK's post-war reconstruction. It will include images of towers which have been demolished over the past 30 years, as well as those which are still standing. It has been created by social and architectural historians from Edinburgh College of Art. The project is to receive a \u00c2\u00a352,900 grant of Heritage Lottery funding. This money will go towards digitising the 3,500 photographs, as well as supporting local outreach initiatives which the team hope will encourage high-rise residents to tell their stories. Glasgow's Red Road flats and Gorbals housing schemes will be among the multi-storey housing projects on show in the publically accessible digital catalogue. Other well know high rises to feature in the archive include the Everton flats in Liverpool, Birmingham's Chelmsley Wood, Manchester's Hulme redevelopment, and London estates such as Broadwater Farm, Thamesmead and Roehampton. The project is due to be completed by late 2017. Prof Miles Glendinning, head of the Scottish Centre for Conservation Studies at the college of art, said: \"We hope this project will help contribute to the ongoing shift in public attitudes towards the post-war Modernist housing heritage, which is fast turning from an object of dislike and alienation into a force for potential community empowerment. \"Council tower blocks were once the most prominent and dramatic legacy of the post-1945 reconstruction drive, but mass demolitions over the past 35 years, still continuing today, have depleted this vast heritage, leaving it obscured or incomprehensible to the public at a time when popular interest in post-war Modernist heritage is sharply increasing.\" Colin McLean, head of the Heritage Lottery Fund in Scotland, said: \"Without archives, vast segments of our nation's history would be missing. \"As the high rise towers that have dominated many towns' and city's skylines begin to disappear, it is important for us to capture this heritage and give voice to the experiences of those who live in these flats and communities.\" Glasgow 2014 chiefs faced criticism when they planned to demolish the Red Road flats as part of last summer's Commonwealth Games opening ceremony. They eventually ditched the proposal to blow down five of the six remaining 1960s blocks live on television amid fears of a public protest. Critics said it was insensitive to former residents and to the asylum seekers who still occupied the sixth block. When they were built between 1964 and 1969, the Red Road flats were the highest in Europe at 292ft (89 metres)."
+    },
+    {
+      "audit_num": 19,
+      "test_index": 759,
+      "model2_summary": "A woman has been charged with attempted murder after a woman was stabbed to death in North Tyneside.",
+      "reference_summary": "A woman has been charged with attempted murder after a stabbing in North Tyneside.",
+      "article_text": "The alleged attack on another woman took place in Malton Crescent, North Shields, on Friday at about 13:00 GMT. Simonik Da Costa, 41, of Charlotte Street, Wallsend, was also charged with common assault and possession of an offensive weapon. She was remanded in custody and will appear before North Tyneside Magistrates' Court on Monday. The injured woman was taken to Newcastle's Royal Victoria Infirmary and was said to be in a stable condition."
+    },
+    {
+      "audit_num": 20,
+      "test_index": 913,
+      "model2_summary": "Alex Ferguson has signed a new two-year contract with Arsenal.",
+      "reference_summary": "England defender Alex Scott has signed a new contract with Arsenal Ladies.",
+      "article_text": "The 32-year-old right-back has been with Arsenal since the age of eight and has won nine league titles during her time at the club. Coach Pedro Martinez Losa said: \"We are very pleased that Alex has signed a new contract with us. Alex is a true leader who brings so much to our team. \"She shows professionalism on and off the pitch, providing a great role model for our younger players to look up to.\""
+    }
+  ]
+}
